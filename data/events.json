@@ -1,0 +1,67 @@
+[
+  {
+    "id": "evt-neon-bass-001",
+    "name": "Neon Bass Night",
+    "artist": "DJ Velocity",
+    "date": "2026-07-18T20:00:00+05:30",
+    "venue": "Pulse Arena",
+    "city": "Pune",
+    "genre": "EDM",
+    "basePrice": 1800,
+    "availableTickets": 319,
+    "description": "A high-energy electronic dance music night with immersive lights and laser visuals.",
+    "image": "logo4.png"
+  },
+  {
+    "id": "evt-rap-riot-002",
+    "name": "Rap Riot Live",
+    "artist": "MC Razor & Friends",
+    "date": "2026-08-09T19:30:00+05:30",
+    "venue": "Urban Dome",
+    "city": "Mumbai",
+    "genre": "Rap",
+    "basePrice": 1500,
+    "availableTickets": 410,
+    "description": "Bar-for-bar rap battles, live DJ sets, and a crowd-driven cypher experience.",
+    "image": "rap-music-vector-logo-emblem-with-aggressive-skull-two-microphones-crossed-like-bones-hip-hop-rhymes-festival-concert-night-club-party-label-t-shirt-print_570429-33923.avif"
+  },
+  {
+    "id": "evt-soul-sunset-003",
+    "name": "Soul Sunset Session",
+    "artist": "Aanya Rivers",
+    "date": "2026-09-05T18:00:00+05:30",
+    "venue": "Harbor Stage",
+    "city": "Goa",
+    "genre": "Soul",
+    "basePrice": 1300,
+    "availableTickets": 280,
+    "description": "Golden-hour soul vocals with live percussion and acoustic storytelling.",
+    "image": "bg-img.png"
+  },
+  {
+    "id": "evt-indie-echo-004",
+    "name": "Indie Echo Festival",
+    "artist": "The Silver Tape",
+    "date": "2026-10-12T17:30:00+05:30",
+    "venue": "Greenfield Grounds",
+    "city": "Bengaluru",
+    "genre": "Indie",
+    "basePrice": 1600,
+    "availableTickets": 560,
+    "description": "An outdoor indie festival with art installations, food courts, and sunset sets.",
+    "image": "logo.png"
+  },
+  {
+    "id": "evt-retro-wave-005",
+    "name": "Retro Wave Rewind",
+    "artist": "Synth Republic",
+    "date": "2026-11-22T20:30:00+05:30",
+    "venue": "Starlight Hall",
+    "city": "Hyderabad",
+    "genre": "Synthwave",
+    "basePrice": 1700,
+    "availableTickets": 360,
+    "description": "A cinematic synthwave concert inspired by 80s textures and modern grooves.",
+    "image": "wave.png"
+  }
+]

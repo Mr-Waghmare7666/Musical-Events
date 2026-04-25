@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Fiesta | Ticket Booking</title>
+    <meta name="description" content="Secure your seats for Beat Fiesta events with live pricing and instant confirmation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="main_page.html" class="brand" aria-label="Beat Fiesta home">
+                <img src="logo2.png" alt="Beat Fiesta logo">
+                <div>
+                    <p class="brand-title">Beat Fiesta</p>
+                    <p class="brand-subtitle">Ticket Reservation Desk</p>
+                </div>
+            </a>
+
+            <div class="nav-wrap">
+                <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="main_page.html">Home</a></li>
+                    <li><a href="main_page.html#events">Events</a></li>
+                    <li><a href="#book" class="active">Book</a></li>
+                    <li><a href="#lookup">My Bookings</a></li>
+                </ul>
+                <button id="theme-toggle" class="icon-btn" aria-label="Switch theme">Light</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" id="book">
+            <div class="container">
+                <header class="section-header reveal">
+                    <div>
+                        <h1 class="section-title">Book Your Tickets</h1>
+                        <p class="section-kicker">Choose an event, ticket category, and quantity. Your reservation is stored instantly in backend records.</p>
+                    </div>
+                    <a class="btn btn-secondary" href="main_page.html#events">View All Events</a>
+                </header>
+
+                <div class="ticket-shell">
+                    <article class="form-card surface reveal">
+                        <form id="booking-form" novalidate>
+                            <div class="field-grid">
+                                <div class="field">
+                                    <label for="name">Full Name</label>
+                                    <input id="name" name="name" type="text" minlength="2" placeholder="Enter your full name" required>
+                                </div>
+
+                                <div class="field">
+                                    <label for="email">Email</label>
+                                    <input id="email" name="email" type="email" placeholder="Enter your email" required>
+                                </div>
+
+                                <div class="field">
+                                    <label for="phone">Phone Number</label>
+                                    <input id="phone" name="phone" type="tel" placeholder="Enter your phone number" required>
+                                </div>
+
+                                <div class="field">
+                                    <label for="eventId">Select Event</label>
+                                    <select id="eventId" name="eventId" required></select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="ticketType">Ticket Type</label>
+                                    <select id="ticketType" name="ticketType" required>
+                                        <option value="regular">Regular</option>
+                                        <option value="vip">VIP</option>
+                                        <option value="fanpit">Fan Pit</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="quantity">Quantity</label>
+                                    <input id="quantity" name="quantity" type="number" min="1" max="10" value="1" required>
+                                </div>
+                            </div>
+
+                            <div class="summary" aria-live="polite">
+                                <div class="summary-row">
+                                    <span>Event</span>
+                                    <strong id="summary-event">-</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Ticket Type</span>
+                                    <strong id="summary-type">REGULAR</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Quantity</span>
+                                    <strong id="summary-qty">1</strong>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total</span>
+                                    <strong id="summary-total">INR 0</strong>
+                                </div>
+                            </div>
+
+                            <button id="submit-booking" type="submit" class="btn btn-primary">Confirm Booking</button>
+                            <div id="booking-message" class="message" role="status" aria-live="polite"></div>
+                        </form>
+                    </article>
+
+                    <div class="reveal">
+                        <article class="surface form-card">
+                            <h2 class="section-title" style="font-size:2rem;">Event Spotlight</h2>
+                            <div id="event-spotlight"></div>
+                        </article>
+
+                        <article id="booking-result" class="result-card surface" style="margin-top:0.9rem;">
+                            <h3>Awaiting Booking</h3>
+                            <p class="section-kicker">Complete the form to generate your ticket reservation and booking ID.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="lookup">
+            <div class="container">
+                <article class="lookup-card surface reveal">
+                    <h2 class="section-title" style="font-size:2rem;">Find My Bookings</h2>
+                    <p class="section-kicker">Enter your email to retrieve all booking records from the backend.</p>
+
+                    <form id="lookup-form" class="field-grid" style="margin-top:0.7rem;">
+                        <div class="field full">
+                            <label for="lookup-email">Booking Email</label>
+                            <input id="lookup-email" type="email" placeholder="Enter the email used for booking" required>
+                        </div>
+                        <div class="field full">
+                            <button type="submit" class="btn btn-secondary">Search Bookings</button>
+                        </div>
+                    </form>
+
+                    <div id="booking-list" class="booking-list"></div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Beat Fiesta © <span id="current-year"></span> | Ticket Desk</p>
+        </div>
+    </footer>
+
+    <script src="ticket.js"></script>
+</body>
+</html>

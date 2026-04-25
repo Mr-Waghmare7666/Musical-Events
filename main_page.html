@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Fiesta | Musical Events</title>
+    <meta name="description" content="Beat Fiesta is a full-stack musical events platform with live event discovery and real-time ticket booking.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="main_page.html" class="brand" aria-label="Beat Fiesta home">
+                <img src="logo2.png" alt="Beat Fiesta logo">
+                <div>
+                    <p class="brand-title">Beat Fiesta</p>
+                    <p class="brand-subtitle">Musical Events Platform</p>
+                </div>
+            </a>
+
+            <div class="nav-wrap">
+                <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">☰</button>
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#next-show">Countdown</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="ticket.html">Tickets</a></li>
+                </ul>
+                <button id="theme-toggle" class="icon-btn" aria-label="Switch theme">Light</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline poster="bg-img.png">
+            <source src="back3.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <div class="hero-copy reveal">
+                <p class="eyebrow">Season 2026 | India Tour</p>
+                <h1 class="hero-title"><span>Beat</span>Fiesta</h1>
+                <p class="hero-description">
+                    Discover upcoming rap, indie, electronic, and soul performances, then reserve tickets in seconds with a real backend booking flow.
+                </p>
+                <div class="btn-row">
+                    <a class="btn btn-primary" href="#events">Explore Shows</a>
+                    <a class="btn btn-ghost" href="ticket.html">Book Tickets</a>
+                </div>
+            </div>
+
+            <aside class="hero-panel reveal" aria-label="Live dashboard overview">
+                <h3>Live Pulse</h3>
+                <p>Auto-updated from backend API data.</p>
+                <div class="metric-grid">
+                    <article class="metric-item">
+                        <strong id="hero-events">0</strong>
+                        <span>Upcoming Events</span>
+                    </article>
+                    <article class="metric-item">
+                        <strong id="hero-cities">0</strong>
+                        <span>Host Cities</span>
+                    </article>
+                    <article class="metric-item">
+                        <strong id="hero-tickets">0</strong>
+                        <span>Tickets Available</span>
+                    </article>
+                    <article class="metric-item">
+                        <strong id="hero-next">TBA</strong>
+                        <span>Next City</span>
+                    </article>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <main>
+        <section id="events" class="section">
+            <div class="container">
+                <header class="section-header reveal">
+                    <div>
+                        <h2 class="section-title">Upcoming Shows</h2>
+                        <p class="section-kicker">Filter by genre and search by city, artist, or venue. Data is fetched from the full-stack API.</p>
+                    </div>
+
+                    <label class="search" aria-label="Search events">
+                        <input id="search-input" type="search" placeholder="Search events, artists, cities...">
+                    </label>
+                </header>
+
+                <div id="genre-chips" class="chip-list reveal" aria-label="Genre filters"></div>
+                <p id="event-load-error"></p>
+                <div id="event-grid" class="event-grid" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="next-show" class="section">
+            <div class="container split">
+                <article class="surface reveal" style="padding:1.1rem;">
+                    <h2 class="section-title" style="font-size:2rem;">Next Show Countdown</h2>
+                    <p class="section-kicker">The timer below auto-syncs to the nearest upcoming concert in your event list.</p>
+                    <div class="countdown" role="timer" aria-live="polite">
+                        <div class="countdown-item"><strong id="countdown-days">00</strong><span>Days</span></div>
+                        <div class="countdown-item"><strong id="countdown-hours">00</strong><span>Hours</span></div>
+                        <div class="countdown-item"><strong id="countdown-minutes">00</strong><span>Minutes</span></div>
+                        <div class="countdown-item"><strong id="countdown-seconds">00</strong><span>Seconds</span></div>
+                    </div>
+                </article>
+
+                <article id="next-event-panel" class="surface reveal" style="padding:1.1rem;"></article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <header class="section-header reveal">
+                    <div>
+                        <h2 class="section-title">Platform Stats</h2>
+                        <p class="section-kicker">Live metrics generated from events and bookings stored on the backend.</p>
+                    </div>
+                    <a class="btn btn-secondary" href="ticket.html">Book Your Seat</a>
+                </header>
+
+                <div class="stats-grid reveal">
+                    <article class="stat-card">
+                        <p class="stat-label">Total Events</p>
+                        <p id="stat-events" class="stat-value">0</p>
+                    </article>
+                    <article class="stat-card">
+                        <p class="stat-label">Tickets Sold</p>
+                        <p id="stat-sold" class="stat-value">0</p>
+                    </article>
+                    <article class="stat-card">
+                        <p class="stat-label">Revenue</p>
+                        <p id="stat-revenue" class="stat-value">INR 0</p>
+                    </article>
+                    <article class="stat-card">
+                        <p class="stat-label">Guests</p>
+                        <p id="stat-guests" class="stat-value">0</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <header class="section-header reveal">
+                    <div>
+                        <h2 class="section-title">Why Beat Fiesta</h2>
+                        <p class="section-kicker">A clean modern stack: responsive UI, animated sections, dark/light mode, real API endpoints, and persistent ticket records.</p>
+                    </div>
+                </header>
+
+                <div class="feature-cards">
+                    <article class="feature-card reveal">
+                        <h3>Real Booking Engine</h3>
+                        <p>Ticket reservations validate inputs, update availability, and store bookings in backend JSON storage.</p>
+                    </article>
+                    <article class="feature-card reveal">
+                        <h3>Interactive Frontend</h3>
+                        <p>Genre filtering, search, event cards, countdown timers, and data-driven components run with vanilla JavaScript.</p>
+                    </article>
+                    <article class="feature-card reveal">
+                        <h3>Professional Experience</h3>
+                        <p>Responsive layout, animated reveals, clear typography, and user-friendly navigation for desktop and mobile.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Beat Fiesta © <span id="current-year"></span> | Full-Stack Musical Events Experience</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
